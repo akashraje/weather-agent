@@ -8,7 +8,7 @@ import json
 
 def main() -> None:
     print("Hello!")
-    model = "gemini-3.5-flash-lite" #gemini-helium  gemini-3.8-flash. gemini-3.5-flash-lite
+    model = "gemini-3.5-flash-lite" 
 
     max_tries = 10
 
@@ -49,23 +49,25 @@ def main() -> None:
                 tools=tools
             )
     
-        print("Got Response")
+        print("Working...")
 
         message = response.choices[0].message
         # If No tool calls
         if not message.tool_calls:
-            #No tool calls
+            #No tool calls & content present
             if message.content is not None:
                 print(response.choices[0].message.content)
-                break
-        else:
-            for call in message.tool_calls:
-                tool_name=call.function.name
-                args = json.loads(call.function.arguments)
-                result = execute_tool(tool_name, args)
-                messages.append(message)
-                messages.append({"role": "tool", "tool_call_id": call.id, "content": result})
-    
+            break
+
+        messages.append(message)
+        
+        for call in message.tool_calls:
+            tool_name=call.function.name
+            args = json.loads(call.function.arguments)
+            result = execute_tool(tool_name, args)
+            print(f"{call.id} {args} -> {result}")  # temporary, for debugging    
+            messages.append({"role": "tool", "tool_call_id": call.id, "content": result})
+
 
 
 def execute_tool(tool_name, args):
