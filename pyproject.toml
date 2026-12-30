@@ -1,7 +1,7 @@
 [project]
 name = "weather-agent"
 version = "0.1.0"
-description = "Add your description here"
+description = "A weather agent dealing with temperature."
 readme = "README.md"
 authors = [
     { name = "Akash Raje", email = "akash.raje@gmail.com" }

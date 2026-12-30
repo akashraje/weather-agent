@@ -7,7 +7,7 @@ import json
 
 
 def main() -> None:
-    print("Hello from dsa-ai-tutor!")
+    print("Hello!")
     model = "gemini-3.5-flash-lite" #gemini-helium  gemini-3.8-flash. gemini-3.5-flash-lite
 
     max_tries = 10
@@ -36,7 +36,7 @@ def main() -> None:
         api_key=os.getenv("GEMINI_API_KEY")
     )
 
-    print("Ask a temperature related quesiton.")
+    print("Ask a temperature related question.")
     prompt = input()
 
     messages = [{"role": "user", "content": prompt}]
